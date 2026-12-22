@@ -4,7 +4,7 @@ U.S. property records for AI assistants: owners, taxes, deeds, mortgages, permit
 
 Connect to the hosted server at **https://mcp.assessorsearch.com/mcp** using Streamable HTTP. There is no server package to install or run locally.
 
-Sign in with your AssessorSearch account through OAuth. You need an active Property Data API plan: Pro + API starts at **$50/month** with **500 monthly credits** and unlimited web property searches. [See plans and pricing](https://assessorsearch.com/pricing).
+Sign in with your AssessorSearch account through OAuth. MCP access is included with Pro (300 credits a month) and every Property Data API plan. MCP stops at your included credits and never adds charges. [See plans and pricing](https://assessorsearch.com/pricing).
 
 [Setup guide](https://assessorsearch.com/mcp) · [Property Data API](https://assessorsearch.com/property-data-api) · [API documentation](https://assessorsearch.com/property-data-api/docs)
 
@@ -25,7 +25,7 @@ The server provides eight read-only tools. It retrieves property records and acc
 
 Core records include available owner and mailing-address fields, APN, assessed value, property taxes, beds, baths, square footage and last sale. Field availability and record dates vary by county and property.
 
-Start with `resolve_property`. An APN lookup also needs the five-digit county FIPS code. If the result contains candidates, clarify the property before requesting more data. Request deeds, mortgages, permits or comps only when you need that category; each successful detail request has its own credit charge. MCP and REST API requests share your plan's credit pool. Overages are optional.
+Start with `resolve_property`. An APN lookup also needs the five-digit county FIPS code. If the result contains candidates, clarify the property before requesting more data. Request deeds, mortgages, permits or comps only when you need that category; each successful detail request has its own credit charge. On API plans, MCP and REST API requests share one credit pool. MCP stops at your included credits and never adds charges.
 
 ## Connect your client
 
@@ -108,7 +108,7 @@ Replace bracketed text with the property you want to research. These are example
 
 The server uses OAuth with PKCE. It advertises the `profile` scope and Clerk as its authorization server at `https://clerk.assessorsearch.com`. Clients can discover the settings through [protected-resource metadata](https://mcp.assessorsearch.com/.well-known/oauth-protected-resource/mcp).
 
-Tool discovery and tool calls currently require authentication. A Property Data API plan is required to use the tools. You do not need to copy an API key into these configurations.
+Tool discovery and tool calls currently require authentication. A Pro or Property Data API plan is required to use the tools. You do not need to copy an API key into these configurations.
 
 ## About this repository
 
